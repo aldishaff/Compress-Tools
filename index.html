@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#090D1A">
+    <meta name="description" content="Compress Tools - Kompres dan konversi foto serta PDF dengan mudah, gratis, dan aman.">
+
+    <title>Compress Tools — by aldisahff</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <!-- PDF-lib -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
+    <!-- JSZip -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="grid-background"></div>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <a href="#" class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 3.75h7l5 5v11.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                    <path d="M14 3.75v5h5M9 13h7M9 16.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    <path d="m11 8.75 2-2 2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <span>aldisahff<span class="brand-highlight">Tools.</span></span>
+        </a>
+
+        <div class="header-right">
+            <span class="secure-indicator">
+                <span class="secure-dot"></span>
+                100% Browser Based
+            </span>
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-badge">
+            <span class="badge-icon">✦</span>
+            SIMPLE. FAST. SECURE.
+        </div>
+
+        <h1>
+            Your files,<br>
+            <span>perfectly optimized.</span>
+        </h1>
+
+        <p class="hero-description">
+            Solusi praktis untuk mengompres dan mengonversi file.
+            Cepat, mudah, dan tanpa perlu mengunggah file ke server.
+        </p>
+
+        <div class="hero-features">
+            <div class="hero-feature">
+                <span class="feature-check">✓</span>
+                Gratis digunakan
+            </div>
+
+            <div class="hero-feature">
+                <span class="feature-check">✓</span>
+                Tanpa registrasi
+            </div>
+
+            <div class="hero-feature">
+                <span class="feature-check">✓</span>
+                Privasi terjaga
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- TOOL PANEL -->
+    <main class="workspace">
+
+        <div class="workspace-heading">
+            <div>
+                <span class="eyebrow">WORKSPACE</span>
+                <h2>File tools</h2>
+                <p>Pilih alat yang ingin kamu gunakan.</p>
+            </div>
+
+            <div class="workspace-status">
+                <span class="status-pulse"></span>
+                Ready to use
+            </div>
+        </div>
+
+
+        <!-- NAVIGATION -->
+        <nav class="tabs">
+
+            <button class="tab active" data-target="foto">
+                <span class="tab-icon">▧</span>
+                <span>Compress Foto</span>
+            </button>
+
+            <button class="tab" data-target="pdf">
+                <span class="tab-icon">▤</span>
+                <span>Compress PDF</span>
+            </button>
+
+            <button class="tab" data-target="jpgpdf">
+                <span class="tab-icon">⇢</span>
+                <span>JPG to PDF</span>
+            </button>
+
+            <button class="tab" data-target="pdfjpg">
+                <span class="tab-icon">⇄</span>
+                <span>PDF to JPG</span>
+            </button>
+
+        </nav>
+
+
+        <!-- ========================= -->
+        <!-- COMPRESS FOTO -->
+        <!-- ========================= -->
+
+        <section id="foto" class="tool active">
+
+            <div class="tool-heading">
+                <div class="tool-symbol purple">▧</div>
+
+                <div>
+                    <h2>Compress Foto</h2>
+                    <p>Optimalkan ukuran foto tanpa proses yang rumit.</p>
+                </div>
+            </div>
+
+            <div class="size-setting">
+
+                <div class="setting-heading">
+                    <label for="photoTarget">Target ukuran maksimal</label>
+                    <span class="setting-tag">CUSTOM SIZE</span>
+                </div>
+
+                <div class="size-input">
+                    <input
+                        type="number"
+                        id="photoTarget"
+                        value="200"
+                        min="1"
+                        step="1"
+                    >
+                    <span>KB</span>
+                </div>
+
+                <small>Tentukan ukuran maksimal file hasil kompresi.</small>
+
+            </div>
+
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/jpeg,image/png,image/webp"
+            >
+
+            <label for="photoInput" class="upload">
+
+                <div class="upload-visual purple">
+                    <span>↑</span>
+                </div>
+
+                <strong>Pilih foto untuk dikompres</strong>
+
+                <small>
+                    Klik untuk memilih file dari perangkat kamu
+                </small>
+
+                <span class="upload-format">
+                    JPG <i>•</i> JPEG <i>•</i> PNG <i>•</i> WEBP
+                </span>
+
+            </label>
+
+            <div id="photoResult" class="result hidden">
+
+                <div class="result-heading">
+                    <div>
+                        <span class="eyebrow">COMPLETED</span>
+                        <h3>Hasil Kompresi</h3>
+                    </div>
+                    <span class="result-check">✓</span>
+                </div>
+
+                <div class="preview">
+                    <img id="photoPreview" alt="Preview foto hasil kompresi">
+                </div>
+
+                <p id="photoInfo"></p>
+
+                <button id="photoDownload" class="download">
+                    <span>↓</span> Download Foto
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- COMPRESS PDF -->
+        <!-- ========================= -->
+
+        <section id="pdf" class="tool">
+
+            <div class="tool-heading">
+                <div class="tool-symbol blue">▤</div>
+
+                <div>
+                    <h2>Compress PDF</h2>
+                    <p>Kurangi ukuran dokumen PDF sesuai kebutuhan.</p>
+                </div>
+            </div>
+
+            <div class="size-setting">
+
+                <div class="setting-heading">
+                    <label for="pdfTarget">Target ukuran maksimal</label>
+                    <span class="setting-tag">CUSTOM SIZE</span>
+                </div>
+
+                <div class="size-input">
+                    <input
+                        type="number"
+                        id="pdfTarget"
+                        value="500"
+                        min="1"
+                        step="1"
+                    >
+                    <span>KB</span>
+                </div>
+
+                <small>Tentukan ukuran maksimal file PDF hasil kompresi.</small>
+
+            </div>
+
+            <input
+                type="file"
+                id="pdfInput"
+                accept=".pdf,application/pdf"
+            >
+
+            <label for="pdfInput" class="upload">
+
+                <div class="upload-visual blue">
+                    <span>↑</span>
+                </div>
+
+                <strong>Pilih dokumen PDF</strong>
+
+                <small>
+                    Klik untuk memilih file PDF dari perangkat kamu
+                </small>
+
+                <span class="upload-format">
+                    PDF DOCUMENT
+                </span>
+
+            </label>
+
+            <div id="pdfResult" class="result hidden">
+
+                <div class="result-heading">
+                    <div>
+                        <span class="eyebrow">COMPLETED</span>
+                        <h3>Hasil Kompresi</h3>
+                    </div>
+                    <span class="result-check">✓</span>
+                </div>
+
+                <p id="pdfInfo"></p>
+
+                <button id="pdfDownload" class="download">
+                    <span>↓</span> Download PDF
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- JPG TO PDF -->
+        <!-- ========================= -->
+
+        <section id="jpgpdf" class="tool">
+
+            <div class="tool-heading">
+                <div class="tool-symbol cyan">⇢</div>
+
+                <div>
+                    <h2>JPG to PDF</h2>
+                    <p>Gabungkan foto menjadi satu dokumen PDF.</p>
+                </div>
+            </div>
+
+            <div class="conversion-info">
+                <span class="info-icon">✦</span>
+                <p>
+                    Setiap foto akan menjadi satu halaman PDF
+                    dengan ukuran mengikuti rasio gambar.
+                </p>
+            </div>
+
+            <input
+                type="file"
+                id="jpgInput"
+                accept=".jpg,.jpeg,image/jpeg"
+                multiple
+            >
+
+            <label for="jpgInput" class="upload">
+
+                <div class="upload-visual cyan">
+                    <span>↑</span>
+                </div>
+
+                <strong>Pilih beberapa foto JPG</strong>
+
+                <small>
+                    Kamu bisa memilih lebih dari satu foto sekaligus
+                </small>
+
+                <span class="upload-format">
+                    JPG / JPEG
+                </span>
+
+            </label>
+
+            <div id="jpgResult" class="result hidden">
+
+                <div class="result-heading">
+                    <div>
+                        <span class="eyebrow">COMPLETED</span>
+                        <h3>Hasil Konversi</h3>
+                    </div>
+                    <span class="result-check">✓</span>
+                </div>
+
+                <p id="jpgInfo"></p>
+
+                <button id="jpgDownload" class="download">
+                    <span>↓</span> Download PDF
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- PDF TO JPG -->
+        <!-- ========================= -->
+
+        <section id="pdfjpg" class="tool">
+
+            <div class="tool-heading">
+                <div class="tool-symbol orange">⇄</div>
+
+                <div>
+                    <h2>PDF to JPG</h2>
+                    <p>Ubah halaman dokumen PDF menjadi gambar JPG.</p>
+                </div>
+            </div>
+
+            <div class="conversion-info">
+                <span class="info-icon">✦</span>
+                <p>
+                    Setiap halaman PDF akan dikonversi menjadi
+                    satu gambar JPG secara otomatis.
+                </p>
+            </div>
+
+            <input
+                type="file"
+                id="convertInput"
+                accept=".pdf,application/pdf"
+            >
+
+            <label for="convertInput" class="upload">
+
+                <div class="upload-visual orange">
+                    <span>↑</span>
+                </div>
+
+                <strong>Pilih dokumen PDF</strong>
+
+                <small>
+                    Klik untuk memilih file PDF dari perangkat kamu
+                </small>
+
+                <span class="upload-format">
+                    PDF DOCUMENT
+                </span>
+
+            </label>
+
+            <div id="convertResult" class="result hidden">
+
+                <div class="result-heading">
+                    <div>
+                        <span class="eyebrow">COMPLETED</span>
+                        <h3>Hasil Konversi</h3>
+                    </div>
+                    <span class="result-check">✓</span>
+                </div>
+
+                <p id="convertInfo"></p>
+
+                <button id="convertDownload" class="download">
+                    <span>↓</span> Download Semua JPG (ZIP)
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PRIVACY NOTE -->
+    <div class="privacy-note">
+        <div class="privacy-icon">⌑</div>
+        <div>
+            <strong>File kamu tetap privat.</strong>
+            <p>Semua proses dilakukan langsung di browser perangkat kamu.</p>
+        </div>
+    </div>
+
+
+    <!-- STATUS -->
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <a href="#" class="footer-brand">
+            Compress<span>Tools.</span>
+        </a>
+
+        <p>Making file management simpler.</p>
+
+        <small>© 2026 Compress Tools. All rights reserved.</small>
+
+    </footer>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
